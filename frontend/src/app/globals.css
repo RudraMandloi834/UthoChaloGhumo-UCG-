@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme inline {
+  /* UCG Official Brand Palette */
+  --color-ucg-teal: #173b38;
+  --color-ucg-teal-dark: #102a28;
+  --color-ucg-sage: #a8b9a2;
+  --color-ucg-ivory: #f6f3eb;
+  --color-ucg-champagne: #d5c9a8;
+  --color-ucg-charcoal: #293330;
+  --color-ucg-mist: #e8ebe5;
+
+  /* Semantic tokens mapped to UCG palette */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Typography */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  /* Radius scale — calm, refined editorial geometry */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.85);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.25);
+  --radius-2xl: calc(var(--radius) * 1.6);
+}
+
+:root {
+  --background: #f6f3eb;
+  --foreground: #293330;
+  --card: #fbf9f4;
+  --card-foreground: #293330;
+  --popover: #fbf9f4;
+  --popover-foreground: #293330;
+  --primary: #173b38;
+  --primary-foreground: #f6f3eb;
+  --secondary: #a8b9a2;
+  --secondary-foreground: #173b38;
+  --muted: #e8ebe5;
+  --muted-foreground: #52615c;
+  --accent: #d5c9a8;
+  --accent-foreground: #173b38;
+  --destructive: #a13a2d;
+  --border: #e8ebe5;
+  --input: #dce1d8;
+  --ring: #173b38;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply scroll-smooth font-sans;
+    background-color: #f6f3eb;
+    color: #293330;
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-ucg-champagne/60 selection:text-ucg-teal;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+}

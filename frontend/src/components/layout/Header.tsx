@@ -1,0 +1,113 @@
+"use client";
+
+import { useState } from "react";
+import { User } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { UcgLogo } from "@/components/brand/UcgLogo";
+import { MobileNavigation } from "@/components/layout/MobileNavigation";
+import { NAV_ITEMS } from "@/data/homepage";
+import { cn } from "@/lib/utils";
+
+interface HeaderProps {
+  savedCount: number;
+}
+
+export function Header({ savedCount }: HeaderProps) {
+  const [activeNavId, setActiveNavId] = useState<string>("discover");
+  const [profileNotice, setProfileNotice] = useState(false);
+
+  const handleProfileClick = () => {
+    setProfileNotice((prev) => !prev);
+  };
+
+  return (
+    <header className="sticky top-0 z-40 w-full border-b border-ucg-mist/90 bg-ucg-ivory/92 backdrop-blur-md">
+      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <UcgLogo variant="dark" href="#top" />
+
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-1.5"
+        >
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeNavId === item.id;
+            return (
+              <a
+                key={item.id}
+                href={item.href}
+                onClick={() => setActiveNavId(item.id)}
+                className={cn(
+                  "relative inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ucg-teal",
+                  isActive
+                    ? "bg-ucg-mist text-ucg-teal font-semibold"
+                    : "text-ucg-charcoal/85 hover:bg-ucg-mist/60 hover:text-ucg-teal"
+                )}
+              >
+                <span>{item.label}</span>
+                {item.id === "my-ucg" && savedCount > 0 && (
+                  <span className="inline-flex size-5 items-center justify-center rounded-full bg-ucg-teal text-[11px] font-semibold text-ucg-ivory">
+                    {savedCount}
+                  </span>
+                )}
+              </a>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-2 relative">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={handleProfileClick}
+            className="hidden md:inline-flex h-10 rounded-lg border-ucg-teal/20 bg-ucg-ivory px-4 text-sm font-medium text-ucg-teal hover:bg-ucg-teal hover:text-ucg-ivory transition-colors gap-2"
+          >
+            <User className="size-4" />
+            <span>Login / Profile</span>
+          </Button>
+
+          {profileNotice && (
+            <div
+              role="status"
+              className="hidden md:block absolute right-0 top-13 w-72 rounded-xl border border-ucg-mist bg-card p-3.5 shadow-lg text-xs text-ucg-charcoal"
+            >
+              <p className="font-semibold text-ucg-teal">
+                Accounts &amp; Saved Trips — Phase 2
+              </p>
+              <p className="mt-1 text-ucg-charcoal/75 leading-relaxed">
+                For now, bookmark any destination card below to build your
+                session shortlist ({savedCount} saved).
+              </p>
+            </div>
+          )}
+
+          <MobileNavigation
+            activeNavId={activeNavId}
+            savedCount={savedCount}
+            onSelectNav={setActiveNavId}
+            onProfileAction={handleProfileClick}
+          />
+        </div>
+      </div>
+
+      {profileNotice && (
+        <div
+          role="status"
+          className="md:hidden border-t border-ucg-mist bg-ucg-mist/60 px-4 py-2.5 text-xs text-ucg-teal flex items-center justify-between"
+        >
+          <span>
+            Profile &amp; login arrive in Phase 2 — you currently have{" "}
+            <strong>{savedCount}</strong> saved{" "}
+            {savedCount === 1 ? "escape" : "escapes"}.
+          </span>
+          <button
+            type="button"
+            onClick={() => setProfileNotice(false)}
+            className="ml-3 font-semibold underline underline-offset-2"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+    </header>
+  );
+}
