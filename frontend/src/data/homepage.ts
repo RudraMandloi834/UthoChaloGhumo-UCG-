@@ -18,8 +18,8 @@ export const BRAND_INFO = {
 
 export const NAV_ITEMS: NavItem[] = [
   { id: "discover", label: "Discover", href: "/discover" },
-  { id: "plan-trip", label: "Plan a Trip", href: "/#plan-trip" },
-  { id: "stay-eat", label: "Stay & Eat", href: "/#stay-eat" },
+  { id: "plan-trip", label: "Plan a Trip", href: "/plan-trip" },
+  { id: "stay-eat", label: "Stay & Eat", href: "/stay-eat" },
   { id: "my-ucg", label: "My UCG", href: "/#saved-escapes" },
 ];
 
@@ -329,8 +329,8 @@ export const FOOTER_LINK_GROUPS: FooterLinkGroup[] = [
     heading: "Explore UCG",
     links: [
       { label: "Discover", href: "/discover" },
-      { label: "Plan a Trip", href: "/#plan-trip" },
-      { label: "Stay & Eat", href: "/#stay-eat" },
+      { label: "Plan a Trip", href: "/plan-trip" },
+      { label: "Stay & Eat", href: "/stay-eat" },
     ],
   },
   {

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowUpRight,
   Bookmark,
@@ -16,7 +17,7 @@ interface DiscoverDestinationCardProps {
   destination: DiscoverDestination;
   isSaved: boolean;
   onToggleSave: (id: string) => void;
-  onViewDetails: (destination: DiscoverDestination) => void;
+  onViewDetails?: (slug: string) => void;
 }
 
 export function DiscoverDestinationCard({
@@ -26,23 +27,55 @@ export function DiscoverDestinationCard({
   onViewDetails,
 }: DiscoverDestinationCardProps) {
   const image = getTravelImage(destination.imageKey);
+  const detailHref = `/discover/${destination.slug}`;
+
+  const handleOpen = () => {
+    onViewDetails?.(destination.slug);
+  };
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-ucg-mist bg-card transition-all duration-200 hover:border-ucg-sage hover:shadow-md">
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-ucg-mist">
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#102a28]/45 via-transparent to-transparent"
-        />
+        {onViewDetails ? (
+          <button
+            type="button"
+            onClick={handleOpen}
+            aria-label={`View ${destination.name} details`}
+            className="block size-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ucg-teal"
+          >
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-[#102a28]/45 via-transparent to-transparent"
+            />
+          </button>
+        ) : (
+          <Link
+            href={detailHref}
+            aria-label={`View ${destination.name} guide`}
+            className="block size-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ucg-teal"
+          >
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-[#102a28]/45 via-transparent to-transparent"
+            />
+          </Link>
+        )}
 
-        <span className="absolute top-3 left-3 rounded-full bg-ucg-ivory/94 px-2.5 py-1 text-[11px] font-semibold text-ucg-teal backdrop-blur-sm">
+        <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-ucg-ivory/94 px-2.5 py-1 text-[11px] font-semibold text-ucg-teal backdrop-blur-sm">
           {destination.categoryLabel}
         </span>
 
@@ -82,7 +115,22 @@ export function DiscoverDestinationCard({
           </div>
 
           <h3 className="mt-1.5 font-heading text-xl font-bold text-ucg-teal">
-            {destination.name}
+            {onViewDetails ? (
+              <button
+                type="button"
+                onClick={handleOpen}
+                className="text-left hover:underline underline-offset-4 focus-visible:outline-none focus-visible:underline"
+              >
+                {destination.name}
+              </button>
+            ) : (
+              <Link
+                href={detailHref}
+                className="hover:underline underline-offset-4 focus-visible:outline-none focus-visible:underline"
+              >
+                {destination.name}
+              </Link>
+            )}
           </h3>
 
           <p className="mt-2 text-sm leading-relaxed text-ucg-charcoal/80">
@@ -105,14 +153,24 @@ export function DiscoverDestinationCard({
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onViewDetails(destination)}
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-ucg-teal/20 bg-ucg-ivory/70 px-3.5 py-2.5 text-xs font-semibold text-ucg-teal transition-colors hover:bg-ucg-teal hover:text-ucg-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ucg-teal"
-          >
-            <span>View details</span>
-            <ArrowUpRight className="size-3.5" aria-hidden="true" />
-          </button>
+          {onViewDetails ? (
+            <button
+              type="button"
+              onClick={handleOpen}
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-ucg-teal/20 bg-ucg-ivory/70 px-3.5 py-2.5 text-xs font-semibold text-ucg-teal transition-colors hover:bg-ucg-teal hover:text-ucg-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ucg-teal"
+            >
+              <span>View details</span>
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </button>
+          ) : (
+            <Link
+              href={detailHref}
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-ucg-teal/20 bg-ucg-ivory/70 px-3.5 py-2.5 text-xs font-semibold text-ucg-teal transition-colors hover:bg-ucg-teal hover:text-ucg-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ucg-teal"
+            >
+              <span>View details</span>
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </Link>
+          )}
         </div>
       </div>
     </article>

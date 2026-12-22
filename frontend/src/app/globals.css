@@ -80,7 +80,7 @@
 
   body {
     @apply bg-background text-foreground antialiased selection:bg-ucg-champagne/60 selection:text-ucg-teal;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1,

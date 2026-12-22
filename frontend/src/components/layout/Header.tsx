@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { UcgLogo } from "@/components/brand/UcgLogo";
-import { MobileNavigation } from "@/components/layout/MobileNavigation";
 import { NAV_ITEMS } from "@/data/homepage";
 import { cn } from "@/lib/utils";
 
@@ -19,8 +18,19 @@ export function Header({ savedCount }: HeaderProps) {
   const [selectedAnchorId, setSelectedAnchorId] = useState<string>("discover");
   const [profileNotice, setProfileNotice] = useState(false);
 
-  const activeNavId =
-    pathname === "/discover" ? "discover" : selectedAnchorId;
+  const isDiscoverRoute =
+    pathname === "/discover" || pathname.startsWith("/discover/");
+  const isPlanTripRoute =
+    pathname === "/plan-trip" || pathname.startsWith("/plan-trip/");
+  const isStayEatRoute =
+    pathname === "/stay-eat" || pathname.startsWith("/stay-eat/");
+  const activeNavId = isDiscoverRoute
+    ? "discover"
+    : isPlanTripRoute
+    ? "plan-trip"
+    : isStayEatRoute
+    ? "stay-eat"
+    : selectedAnchorId;
 
   const handleProfileClick = () => {
     setProfileNotice((prev) => !prev);
@@ -43,7 +53,9 @@ export function Header({ savedCount }: HeaderProps) {
                 href={item.href}
                 onClick={() => setSelectedAnchorId(item.id)}
                 aria-current={
-                  pathname === "/discover" && item.id === "discover"
+                  (isDiscoverRoute && item.id === "discover") ||
+                  (isPlanTripRoute && item.id === "plan-trip") ||
+                  (isStayEatRoute && item.id === "stay-eat")
                     ? "page"
                     : undefined
                 }
@@ -91,12 +103,15 @@ export function Header({ savedCount }: HeaderProps) {
             </div>
           )}
 
-          <MobileNavigation
-            activeNavId={activeNavId}
-            savedCount={savedCount}
-            onSelectNav={setSelectedAnchorId}
-            onProfileAction={handleProfileClick}
-          />
+          <Button
+            type="button"
+            variant="outline"
+            onClick={handleProfileClick}
+            className="md:hidden h-9 rounded-lg border-ucg-teal/20 bg-ucg-ivory px-3 text-xs font-medium text-ucg-teal hover:bg-ucg-teal hover:text-ucg-ivory transition-colors gap-1.5"
+          >
+            <User className="size-3.5" aria-hidden="true" />
+            <span>Profile</span>
+          </Button>
         </div>
       </div>
 

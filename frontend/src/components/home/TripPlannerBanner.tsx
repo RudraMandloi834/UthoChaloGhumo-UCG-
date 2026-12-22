@@ -1,12 +1,8 @@
-"use client";
-
-import { useState } from "react";
+import Link from "next/link";
 import { ArrowRight, CheckCircle2, Route } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { TRIP_PLANNER_BANNER } from "@/data/homepage";
 
 export function TripPlannerBanner() {
-  const [previewOpen, setPreviewOpen] = useState(false);
 
   return (
     <section
@@ -35,16 +31,15 @@ export function TripPlannerBanner() {
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-4">
-                <Button
-                  type="button"
-                  onClick={() => setPreviewOpen((prev) => !prev)}
-                  className="h-12 rounded-xl bg-ucg-champagne px-6 text-sm sm:text-base font-semibold text-ucg-teal hover:bg-ucg-ivory transition-colors gap-2"
+                <Link
+                  href="/plan-trip"
+                  className="inline-flex h-12 items-center justify-center rounded-xl bg-ucg-champagne px-6 text-sm sm:text-base font-semibold text-ucg-teal hover:bg-ucg-ivory transition-colors gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ucg-ivory"
                 >
                   <span>{TRIP_PLANNER_BANNER.ctaLabel}</span>
                   <ArrowRight className="size-4" aria-hidden="true" />
-                </Button>
+                </Link>
                 <span className="text-xs sm:text-sm text-ucg-ivory/70">
-                  Interactive planner preview · Full builder arriving in Phase 2
+                  Interactive rule-based trip planner · Ready to use
                 </span>
               </div>
             </div>
@@ -68,22 +63,6 @@ export function TripPlannerBanner() {
                     </li>
                   ))}
                 </ul>
-
-                {previewOpen && (
-                  <div
-                    role="status"
-                    className="mt-4 rounded-xl border border-ucg-champagne/35 bg-ucg-ivory/10 p-4 text-xs sm:text-sm text-ucg-ivory/95 space-y-1.5"
-                  >
-                    <p className="font-semibold text-ucg-champagne">
-                      Planner Workflow Preview (Phase 2)
-                    </p>
-                    <p className="leading-relaxed text-ucg-ivory/85">
-                      1. Pick your starting city &amp; days off → 2. Choose your
-                      travel mood &amp; comfort budget → 3. Get a day-by-day
-                      flow with realistic drive windows, stays and food stops.
-                    </p>
-                  </div>
-                )}
               </div>
             </div>
           </div>

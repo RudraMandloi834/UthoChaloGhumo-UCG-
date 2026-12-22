@@ -150,7 +150,7 @@ export const DEFAULT_DISCOVER_FILTERS: DiscoverFilterState = {
 export const DISCOVER_DESTINATIONS: DiscoverDestination[] = [
   {
     id: "rishikesh",
-    slug: "rishikesh-uttarakhand",
+    slug: "rishikesh",
     name: "Rishikesh",
     state: "Uttarakhand",
     description:
@@ -179,7 +179,7 @@ export const DISCOVER_DESTINATIONS: DiscoverDestination[] = [
   },
   {
     id: "coorg",
-    slug: "coorg-kodagu-karnataka",
+    slug: "coorg",
     name: "Coorg (Kodagu)",
     state: "Karnataka",
     description:
@@ -208,7 +208,7 @@ export const DISCOVER_DESTINATIONS: DiscoverDestination[] = [
   },
   {
     id: "udaipur",
-    slug: "udaipur-rajasthan",
+    slug: "udaipur",
     name: "Udaipur",
     state: "Rajasthan",
     description:
@@ -237,7 +237,7 @@ export const DISCOVER_DESTINATIONS: DiscoverDestination[] = [
   },
   {
     id: "spiti",
-    slug: "spiti-valley-himachal-pradesh",
+    slug: "spiti-valley",
     name: "Spiti Valley",
     state: "Himachal Pradesh",
     description:
@@ -267,7 +267,7 @@ export const DISCOVER_DESTINATIONS: DiscoverDestination[] = [
   },
   {
     id: "hampi",
-    slug: "hampi-karnataka",
+    slug: "hampi",
     name: "Hampi",
     state: "Karnataka",
     description:
@@ -296,7 +296,7 @@ export const DISCOVER_DESTINATIONS: DiscoverDestination[] = [
   },
   {
     id: "cherrapunji",
-    slug: "cherrapunji-sohra-meghalaya",
+    slug: "cherrapunji",
     name: "Cherrapunji (Sohra)",
     state: "Meghalaya",
     description:
@@ -326,7 +326,7 @@ export const DISCOVER_DESTINATIONS: DiscoverDestination[] = [
   },
   {
     id: "pondicherry",
-    slug: "pondicherry-puducherry",
+    slug: "pondicherry",
     name: "Pondicherry",
     state: "Puducherry",
     description:
@@ -356,7 +356,7 @@ export const DISCOVER_DESTINATIONS: DiscoverDestination[] = [
   },
   {
     id: "munnar",
-    slug: "munnar-kerala",
+    slug: "munnar",
     name: "Munnar",
     state: "Kerala",
     description:
@@ -386,7 +386,7 @@ export const DISCOVER_DESTINATIONS: DiscoverDestination[] = [
   },
   {
     id: "lonavala",
-    slug: "lonavala-maharashtra",
+    slug: "lonavala",
     name: "Lonavala & Sahyadris",
     state: "Maharashtra",
     description:
@@ -415,7 +415,7 @@ export const DISCOVER_DESTINATIONS: DiscoverDestination[] = [
   },
   {
     id: "varkala",
-    slug: "varkala-kerala",
+    slug: "varkala",
     name: "Varkala",
     state: "Kerala",
     description:
@@ -445,7 +445,7 @@ export const DISCOVER_DESTINATIONS: DiscoverDestination[] = [
   },
   {
     id: "varanasi",
-    slug: "varanasi-uttar-pradesh",
+    slug: "varanasi",
     name: "Varanasi",
     state: "Uttar Pradesh",
     description:
@@ -475,7 +475,7 @@ export const DISCOVER_DESTINATIONS: DiscoverDestination[] = [
   },
   {
     id: "havelock",
-    slug: "havelock-island-andaman",
+    slug: "havelock-island",
     name: "Havelock Island (Swaraj Dweep)",
     state: "Andaman & Nicobar",
     description:
@@ -505,7 +505,7 @@ export const DISCOVER_DESTINATIONS: DiscoverDestination[] = [
   },
   {
     id: "jaipur-amer",
-    slug: "jaipur-rajasthan",
+    slug: "jaipur-amer",
     name: "Jaipur (Amer)",
     state: "Rajasthan",
     description:
@@ -534,7 +534,7 @@ export const DISCOVER_DESTINATIONS: DiscoverDestination[] = [
   },
   {
     id: "leh-pangong",
-    slug: "pangong-ladakh",
+    slug: "pangong-tso",
     name: "Pangong Tso & Leh",
     state: "Ladakh",
     description:

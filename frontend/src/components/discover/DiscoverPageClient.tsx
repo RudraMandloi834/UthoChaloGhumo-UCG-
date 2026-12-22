@@ -19,7 +19,7 @@ import {
   MobileFilterDrawer,
 } from "@/components/discover/DiscoverFilters";
 import { DiscoverDestinationCard } from "@/components/discover/DiscoverDestinationCard";
-import { DestinationDetailSheet } from "@/components/discover/DestinationDetailSheet";
+import { DestinationDetailsModal } from "@/components/discover/DestinationDetailsModal";
 import { DiscoverSkeletonGrid } from "@/components/discover/DiscoverSkeletonGrid";
 import { DiscoverEmptyState } from "@/components/discover/DiscoverEmptyState";
 import {
@@ -69,9 +69,7 @@ export function DiscoverPageClient() {
     DEFAULT_DISCOVER_FILTERS
   );
   const [isLoadingPreview, setIsLoadingPreview] = useState(false);
-  const [activeDetail, setActiveDetail] = useState<DiscoverDestination | null>(
-    null
-  );
+  const [activeModalSlug, setActiveModalSlug] = useState<string | null>(null);
   const loadingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { savedCount, isSaved, toggleSave } = useSavedDestinations();
 
@@ -308,7 +306,7 @@ export function DiscoverPageClient() {
                         destination={destination}
                         isSaved={isSaved(destination.id)}
                         onToggleSave={toggleSave}
-                        onViewDetails={setActiveDetail}
+                        onViewDetails={setActiveModalSlug}
                       />
                     ))}
                   </div>
@@ -330,11 +328,12 @@ export function DiscoverPageClient() {
         </section>
       </main>
 
-      <DestinationDetailSheet
-        destination={activeDetail}
-        isSaved={activeDetail ? isSaved(activeDetail.id) : false}
-        onClose={() => setActiveDetail(null)}
+      <DestinationDetailsModal
+        slug={activeModalSlug}
+        isSaved={isSaved}
+        onClose={() => setActiveModalSlug(null)}
         onToggleSave={toggleSave}
+        onSelectSlug={setActiveModalSlug}
       />
 
       <Footer />

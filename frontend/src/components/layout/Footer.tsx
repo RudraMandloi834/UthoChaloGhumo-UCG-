@@ -8,7 +8,7 @@ export function Footer() {
       id="footer-info"
       className="bg-ucg-teal text-ucg-ivory border-t border-ucg-teal-dark"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:pt-16 md:pb-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-5 space-y-4">
             <UcgLogo variant="light" href="/" />

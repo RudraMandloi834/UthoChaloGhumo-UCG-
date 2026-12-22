@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { FloatingBottomNav } from "@/components/layout/FloatingBottomNav";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -29,6 +30,12 @@ export const metadata: Metadata = {
   ],
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -37,10 +44,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakartaSans.variable} ${inter.variable} h-full`}
+      className={`${plusJakartaSans.variable} ${inter.variable}`}
     >
-      <body className="min-h-full flex flex-col bg-ucg-ivory text-ucg-charcoal">
+      <body className="min-h-screen flex flex-col bg-ucg-ivory text-ucg-charcoal">
         {children}
+        <FloatingBottomNav />
       </body>
     </html>
   );
