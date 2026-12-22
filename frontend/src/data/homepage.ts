@@ -17,10 +17,10 @@ export const BRAND_INFO = {
 } as const;
 
 export const NAV_ITEMS: NavItem[] = [
-  { id: "discover", label: "Discover", href: "#discover" },
-  { id: "plan-trip", label: "Plan a Trip", href: "#plan-trip" },
-  { id: "stay-eat", label: "Stay & Eat", href: "#stay-eat" },
-  { id: "my-ucg", label: "My UCG", href: "#saved-escapes" },
+  { id: "discover", label: "Discover", href: "/discover" },
+  { id: "plan-trip", label: "Plan a Trip", href: "/#plan-trip" },
+  { id: "stay-eat", label: "Stay & Eat", href: "/#stay-eat" },
+  { id: "my-ucg", label: "My UCG", href: "/#saved-escapes" },
 ];
 
 export const HERO_CONTENT = {
@@ -328,15 +328,15 @@ export const FOOTER_LINK_GROUPS: FooterLinkGroup[] = [
   {
     heading: "Explore UCG",
     links: [
-      { label: "Discover", href: "#discover" },
-      { label: "Plan a Trip", href: "#plan-trip" },
-      { label: "Stay & Eat", href: "#stay-eat" },
+      { label: "Discover", href: "/discover" },
+      { label: "Plan a Trip", href: "/#plan-trip" },
+      { label: "Stay & Eat", href: "/#stay-eat" },
     ],
   },
   {
     heading: "Company & Trust",
     links: [
-      { label: "About UCG", href: "#why-ucg" },
+      { label: "About UCG", href: "/#why-ucg" },
       { label: "Contact", href: "#footer-info" },
       { label: "Privacy Policy", href: "#footer-info" },
       { label: "Terms", href: "#footer-info" },

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { UcgLogo } from "@/components/brand/UcgLogo";
@@ -13,8 +15,12 @@ interface HeaderProps {
 }
 
 export function Header({ savedCount }: HeaderProps) {
-  const [activeNavId, setActiveNavId] = useState<string>("discover");
+  const pathname = usePathname();
+  const [selectedAnchorId, setSelectedAnchorId] = useState<string>("discover");
   const [profileNotice, setProfileNotice] = useState(false);
+
+  const activeNavId =
+    pathname === "/discover" ? "discover" : selectedAnchorId;
 
   const handleProfileClick = () => {
     setProfileNotice((prev) => !prev);
@@ -23,7 +29,7 @@ export function Header({ savedCount }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-ucg-mist/90 bg-ucg-ivory/92 backdrop-blur-md">
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <UcgLogo variant="dark" href="#top" />
+        <UcgLogo variant="dark" href="/" />
 
         <nav
           aria-label="Primary navigation"
@@ -32,10 +38,15 @@ export function Header({ savedCount }: HeaderProps) {
           {NAV_ITEMS.map((item) => {
             const isActive = activeNavId === item.id;
             return (
-              <a
+              <Link
                 key={item.id}
                 href={item.href}
-                onClick={() => setActiveNavId(item.id)}
+                onClick={() => setSelectedAnchorId(item.id)}
+                aria-current={
+                  pathname === "/discover" && item.id === "discover"
+                    ? "page"
+                    : undefined
+                }
                 className={cn(
                   "relative inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ucg-teal",
                   isActive
@@ -49,7 +60,7 @@ export function Header({ savedCount }: HeaderProps) {
                     {savedCount}
                   </span>
                 )}
-              </a>
+              </Link>
             );
           })}
         </nav>
@@ -71,11 +82,11 @@ export function Header({ savedCount }: HeaderProps) {
               className="hidden md:block absolute right-0 top-13 w-72 rounded-xl border border-ucg-mist bg-card p-3.5 shadow-lg text-xs text-ucg-charcoal"
             >
               <p className="font-semibold text-ucg-teal">
-                Accounts &amp; Saved Trips — Phase 2
+                Accounts &amp; Saved Trips — Upcoming
               </p>
               <p className="mt-1 text-ucg-charcoal/75 leading-relaxed">
-                For now, bookmark any destination card below to build your
-                session shortlist ({savedCount} saved).
+                For now, bookmark any destination card to build your session
+                shortlist ({savedCount} saved).
               </p>
             </div>
           )}
@@ -83,7 +94,7 @@ export function Header({ savedCount }: HeaderProps) {
           <MobileNavigation
             activeNavId={activeNavId}
             savedCount={savedCount}
-            onSelectNav={setActiveNavId}
+            onSelectNav={setSelectedAnchorId}
             onProfileAction={handleProfileClick}
           />
         </div>
@@ -95,7 +106,7 @@ export function Header({ savedCount }: HeaderProps) {
           className="md:hidden border-t border-ucg-mist bg-ucg-mist/60 px-4 py-2.5 text-xs text-ucg-teal flex items-center justify-between"
         >
           <span>
-            Profile &amp; login arrive in Phase 2 — you currently have{" "}
+            Profile &amp; login arrive in an upcoming phase — you currently have{" "}
             <strong>{savedCount}</strong> saved{" "}
             {savedCount === 1 ? "escape" : "escapes"}.
           </span>

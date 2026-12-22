@@ -95,6 +95,23 @@ export const TRAVEL_IMAGES: Record<TravelImageKey, TravelImageAsset> = {
     alt: "Nohkalikai Falls plunging down lush green cliff walls near Cherrapunji, Meghalaya",
     captionLocation: "Nohkalikai Falls, Meghalaya",
     sourceName: "Wikimedia Commons",
+    sourceFile: "File:Nohkalikai Falls in Meghalaya, India.jpg",
+    license: "CC BY-SA 4.0",
+  },
+  "dest-varkala": {
+    src: "/images/dest-varkala.jpg",
+    alt: "Golden coastline and red laterite cliffs overlooking Varkala Beach in Kerala",
+    captionLocation: "Varkala Beach, Kerala",
+    sourceName: "Wikimedia Commons",
+    sourceFile: "File:Varkala Beach, Varkala, Kerala.jpg",
+    license: "CC BY-SA 4.0",
+  },
+  "dest-varanasi": {
+    src: "/images/dest-varanasi.jpg",
+    alt: "Evening lights along Dashashwamedh Ghat and boats on the Ganga in Varanasi",
+    captionLocation: "Dashashwamedh Ghat, Varanasi",
+    sourceName: "Wikimedia Commons",
+    sourceFile: "File:Dashashwamedh Ghat, Ganga, Varanasi.jpg",
     license: "CC BY-SA 4.0",
   },
   "weekend-pondicherry": {

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { UcgLogo } from "@/components/brand/UcgLogo";
 import { BRAND_INFO, FOOTER_LINK_GROUPS } from "@/data/homepage";
 
@@ -10,7 +11,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-5 space-y-4">
-            <UcgLogo variant="light" href="#top" />
+            <UcgLogo variant="light" href="/" />
             <p className="font-heading text-lg sm:text-xl font-semibold text-ucg-champagne pt-1">
               {BRAND_INFO.tagline}
             </p>
@@ -30,12 +31,12 @@ export function Footer() {
                 <ul className="mt-4 space-y-2.5">
                   {group.links.map((link) => (
                     <li key={link.label}>
-                      <a
+                      <Link
                         href={link.href}
                         className="text-sm text-ucg-ivory/80 hover:text-ucg-champagne transition-colors focus-visible:outline-none focus-visible:underline"
                       >
                         {link.label}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>

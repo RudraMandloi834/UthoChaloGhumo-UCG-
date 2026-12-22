@@ -12,6 +12,8 @@ export type TravelImageKey =
   | "dest-spiti"
   | "dest-hampi"
   | "dest-cherrapunji"
+  | "dest-varkala"
+  | "dest-varanasi"
   | "weekend-pondicherry"
   | "weekend-munnar"
   | "weekend-lonavala"
@@ -25,6 +27,7 @@ export interface TravelImageAsset {
   alt: string;
   captionLocation: string;
   sourceName: string;
+  sourceFile?: string;
   license: string;
 }
 

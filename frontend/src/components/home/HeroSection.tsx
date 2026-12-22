@@ -119,36 +119,40 @@ export function HeroSection({ onExplorePreview }: HeroSectionProps) {
           <form
             onSubmit={handleSearchSubmit}
             aria-label="Travel discovery preferences"
-            className="rounded-2xl border border-ucg-mist bg-card p-5 sm:p-6 shadow-[0_14px_40px_-14px_rgba(23,59,56,0.16)]"
+            className="rounded-[24px] border border-[rgba(213,201,168,0.65)] bg-[#F6F3EB] p-5 sm:p-7 shadow-[0_12px_28px_-10px_rgba(16,42,40,0.18),0_4px_10px_-4px_rgba(23,59,56,0.08),inset_0_1px_0_rgba(255,255,255,0.75)] sm:shadow-[0_22px_50px_-14px_rgba(16,42,40,0.26),0_10px_22px_-8px_rgba(23,59,56,0.12),inset_0_1px_0_rgba(255,255,255,0.85)]"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-ucg-mist">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[rgba(213,201,168,0.45)]">
               <p className="font-heading text-base sm:text-lg font-semibold text-ucg-teal">
                 {HERO_CONTENT.searchIntro}
               </p>
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-xs text-ucg-charcoal/65 mr-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-medium text-ucg-charcoal/65 mr-0.5">
                   Quick pick:
                 </span>
-                {HERO_CONTENT.startingCitySuggestions.slice(0, 4).map((city) => (
-                  <button
-                    key={city}
-                    type="button"
-                    onClick={() => setStartingCity(city)}
-                    className={`rounded-full px-2.5 py-0.5 text-xs font-medium transition-colors ${
-                      startingCity === city
-                        ? "bg-ucg-teal text-ucg-ivory"
-                        : "bg-ucg-mist/80 text-ucg-charcoal/80 hover:bg-ucg-sage/40 hover:text-ucg-teal"
-                    }`}
-                  >
-                    {city}
-                  </button>
-                ))}
+                {HERO_CONTENT.startingCitySuggestions.slice(0, 4).map((city) => {
+                  const isActive = startingCity === city;
+                  return (
+                    <button
+                      key={city}
+                      type="button"
+                      onClick={() => setStartingCity(city)}
+                      aria-pressed={isActive}
+                      className={`rounded-full border px-3 py-1.5 sm:py-1 text-xs font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ucg-teal/35 ${
+                        isActive
+                          ? "border-[#173B38] bg-[#173B38] text-[#F6F3EB] shadow-[0_2px_6px_-1px_rgba(23,59,56,0.3)]"
+                          : "border-[rgba(213,201,168,0.6)] bg-[#FBF9F4] text-[#293330]/85 hover:border-[#A8B9A2] hover:bg-[#E8EBE5]/75 hover:text-[#173B38]"
+                      }`}
+                    >
+                      {city}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
+            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
               {/* 1. Starting location */}
-              <div className="lg:col-span-3 space-y-1.5">
+              <div className="lg:col-span-3 space-y-2">
                 <label
                   htmlFor="ucg-start-location"
                   className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-ucg-charcoal/75"
@@ -162,12 +166,12 @@ export function HeroSection({ onExplorePreview }: HeroSectionProps) {
                   value={startingCity}
                   onChange={(e) => setStartingCity(e.target.value)}
                   placeholder="Enter your city (e.g. Delhi, Mumbai)"
-                  className="h-11 rounded-xl border-ucg-mist bg-ucg-ivory/60 px-3.5 text-sm text-ucg-charcoal placeholder:text-ucg-charcoal/45 focus-visible:border-ucg-teal focus-visible:ring-ucg-teal/20"
+                  className="h-12 rounded-xl border-[#DCE1D8] bg-[#FBF9F4] px-3.5 text-sm font-medium text-[#293330] placeholder:text-[#293330]/45 shadow-[inset_0_1px_2px_rgba(23,59,56,0.05),0_1px_0_rgba(255,255,255,0.7)] transition-all duration-200 hover:border-[#A8B9A2] focus-visible:border-[#173B38] focus-visible:bg-[#FDFCF9] focus-visible:ring-[3px] focus-visible:ring-[#173B38]/12"
                 />
               </div>
 
               {/* 2. Travel date / weekend */}
-              <div className="lg:col-span-3 space-y-1.5">
+              <div className="lg:col-span-3 space-y-2">
                 <label
                   htmlFor="ucg-travel-window"
                   className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-ucg-charcoal/75"
@@ -178,7 +182,7 @@ export function HeroSection({ onExplorePreview }: HeroSectionProps) {
                   />
                   When &amp; Weekend
                 </label>
-                <div className="space-y-1.5">
+                <div>
                   <Select
                     value={travelWindow}
                     onValueChange={(value) => {
@@ -187,7 +191,7 @@ export function HeroSection({ onExplorePreview }: HeroSectionProps) {
                   >
                     <SelectTrigger
                       id="ucg-travel-window"
-                      className="h-11 w-full rounded-xl border-ucg-mist bg-ucg-ivory/60 px-3 text-sm text-ucg-charcoal focus:ring-ucg-teal/20"
+                      className="h-12 data-[size=default]:h-12 w-full rounded-xl border-[#DCE1D8] bg-[#FBF9F4] px-3.5 text-sm font-medium text-[#293330] shadow-[inset_0_1px_2px_rgba(23,59,56,0.05),0_1px_0_rgba(255,255,255,0.7)] transition-all duration-200 hover:border-[#A8B9A2] focus-visible:border-[#173B38] focus-visible:ring-[3px] focus-visible:ring-[#173B38]/12"
                     >
                       <SelectValue placeholder="Choose weekend">
                         {HERO_CONTENT.weekendOptions.find(
@@ -195,7 +199,7 @@ export function HeroSection({ onExplorePreview }: HeroSectionProps) {
                         )?.label ?? "Choose weekend"}
                       </SelectValue>
                     </SelectTrigger>
-                    <SelectContent className="bg-card border-ucg-mist">
+                    <SelectContent className="rounded-xl border-[#E8EBE5] bg-[#FBF9F4] shadow-lg">
                       {HERO_CONTENT.weekendOptions.map((option) => (
                         <SelectItem key={option.value} value={option.value}>
                           {option.label}
@@ -207,7 +211,7 @@ export function HeroSection({ onExplorePreview }: HeroSectionProps) {
               </div>
 
               {/* 3. Budget preference */}
-              <div className="lg:col-span-3 space-y-1.5">
+              <div className="lg:col-span-3 space-y-2">
                 <label
                   htmlFor="ucg-budget-pref"
                   className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-ucg-charcoal/75"
@@ -215,48 +219,53 @@ export function HeroSection({ onExplorePreview }: HeroSectionProps) {
                   <Wallet className="size-3.5 text-ucg-teal" aria-hidden="true" />
                   Budget Vibe
                 </label>
-                <Select
-                  value={budgetTier}
-                  onValueChange={(value) => {
-                    if (value) setBudgetTier(value);
-                  }}
-                >
-                  <SelectTrigger
-                    id="ucg-budget-pref"
-                    className="h-11 w-full rounded-xl border-ucg-mist bg-ucg-ivory/60 px-3 text-sm text-ucg-charcoal focus:ring-ucg-teal/20"
+                <div>
+                  <Select
+                    value={budgetTier}
+                    onValueChange={(value) => {
+                      if (value) setBudgetTier(value);
+                    }}
                   >
-                    <SelectValue placeholder="Choose budget style">
-                      {HERO_CONTENT.budgetOptions.find(
-                        (o) => o.value === budgetTier
-                      )?.label ?? "Choose budget style"}
-                    </SelectValue>
-                  </SelectTrigger>
-                  <SelectContent className="bg-card border-ucg-mist">
-                    {HERO_CONTENT.budgetOptions.map((option) => (
-                      <SelectItem key={option.value} value={option.value}>
-                        {option.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                    <SelectTrigger
+                      id="ucg-budget-pref"
+                      className="h-12 data-[size=default]:h-12 w-full rounded-xl border-[#DCE1D8] bg-[#FBF9F4] px-3.5 text-sm font-medium text-[#293330] shadow-[inset_0_1px_2px_rgba(23,59,56,0.05),0_1px_0_rgba(255,255,255,0.7)] transition-all duration-200 hover:border-[#A8B9A2] focus-visible:border-[#173B38] focus-visible:ring-[3px] focus-visible:ring-[#173B38]/12"
+                    >
+                      <SelectValue placeholder="Choose budget style">
+                        {HERO_CONTENT.budgetOptions.find(
+                          (o) => o.value === budgetTier
+                        )?.label ?? "Choose budget style"}
+                      </SelectValue>
+                    </SelectTrigger>
+                    <SelectContent className="rounded-xl border-[#E8EBE5] bg-[#FBF9F4] shadow-lg">
+                      {HERO_CONTENT.budgetOptions.map((option) => (
+                        <SelectItem key={option.value} value={option.value}>
+                          {option.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
               </div>
 
               {/* 4. Main CTA */}
               <div className="lg:col-span-3">
                 <Button
                   type="submit"
-                  className="h-11 w-full rounded-xl bg-ucg-teal px-5 text-sm font-semibold text-ucg-ivory hover:bg-ucg-teal-dark transition-colors gap-2 shadow-sm"
+                  className="group/cta h-12 w-full rounded-xl bg-[#173B38] px-5 text-sm font-semibold text-[#F6F3EB] shadow-[0_8px_18px_-6px_rgba(23,59,56,0.45),inset_0_1px_0_rgba(255,255,255,0.14)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#12302D] hover:shadow-[0_12px_24px_-6px_rgba(23,59,56,0.52),inset_0_1px_0_rgba(255,255,255,0.18)] active:translate-y-0 focus-visible:ring-[3px] focus-visible:ring-[#173B38]/30 gap-2"
                 >
                   <span>{HERO_CONTENT.ctaLabel}</span>
-                  <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+                  <ArrowRight
+                    className="size-4 shrink-0 transition-transform duration-200 group-hover/cta:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 </Button>
               </div>
             </div>
 
             {/* Optional exact date row + Phase 1 frontend feedback */}
-            <div className="mt-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-ucg-charcoal/70">
+            <div className="mt-4 pt-3.5 border-t border-[#E8EBE5]/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-ucg-charcoal/70">
               <div className="flex items-center gap-2">
-                <label htmlFor="ucg-exact-date" className="whitespace-nowrap">
+                <label htmlFor="ucg-exact-date" className="whitespace-nowrap font-medium">
                   Optional start date:
                 </label>
                 <input
@@ -264,7 +273,7 @@ export function HeroSection({ onExplorePreview }: HeroSectionProps) {
                   type="date"
                   value={customDate}
                   onChange={(e) => setCustomDate(e.target.value)}
-                  className="rounded-lg border border-ucg-mist bg-ucg-ivory/60 px-2.5 py-1 text-xs text-ucg-charcoal focus:border-ucg-teal focus:outline-none"
+                  className="rounded-lg border border-[#DCE1D8] bg-[#FBF9F4] px-2.5 py-1.5 text-xs text-[#293330] shadow-[inset_0_1px_2px_rgba(23,59,56,0.04)] transition-colors hover:border-[#A8B9A2] focus:border-[#173B38] focus:outline-none focus:ring-2 focus:ring-[#173B38]/12"
                 />
               </div>
               <span>

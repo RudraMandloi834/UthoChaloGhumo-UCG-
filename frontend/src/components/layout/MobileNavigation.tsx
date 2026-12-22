@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Menu, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -52,16 +53,16 @@ export function MobileNavigation({
           <SheetHeader className="text-left pb-6 border-b border-ucg-mist">
             <SheetTitle className="sr-only">{BRAND_INFO.name} Navigation</SheetTitle>
             <SheetDescription className="sr-only">
-              Navigate between homepage sections
+              Navigate between UCG pages and sections
             </SheetDescription>
-            <UcgLogo variant="dark" href="#top" />
+            <UcgLogo variant="dark" href="/" />
           </SheetHeader>
 
           <nav aria-label="Mobile navigation" className="mt-6 flex flex-col gap-1.5">
             {NAV_ITEMS.map((item) => {
               const isActive = activeNavId === item.id;
               return (
-                <a
+                <Link
                   key={item.id}
                   href={item.href}
                   onClick={() => {
@@ -88,7 +89,7 @@ export function MobileNavigation({
                       {savedCount}
                     </span>
                   )}
-                </a>
+                </Link>
               );
             })}
           </nav>
